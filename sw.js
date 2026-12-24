@@ -1,5 +1,5 @@
-const CACHE = "daily-task-62c3ae6b9e12";
-const FILES = ["./","assets/index-BvTrg6k2.js","assets/en-DmCxujHH.js","assets/ja-CNDixguA.js","assets/ko-Cpif-Xr7.js","assets/zh-DtkTarBm.js","assets/index-CemCGOQU.css","mic.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const CACHE = "daily-task-f9e269b20e3c";
+const FILES = ["./","assets/index-DyRqFOpy.js","assets/en-DEOIptmB.js","assets/ja-Bt79M7wj.js","assets/ko-CkpyZ87v.js","assets/zh-CJL1E-4j.js","assets/index-CemCGOQU.css","mic.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith("daily-task-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
