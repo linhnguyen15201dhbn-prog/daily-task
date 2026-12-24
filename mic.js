@@ -1,8 +1,8 @@
-// Gom âm thanh micro thành từng khối 100 ms, PCM 16 bit, 16 kHz như Gemini cần, từ bất kỳ tần số nào của máy.
+// Gom âm thanh micro thành từng khối 40 ms, PCM 16 bit, 16 kHz như Gemini cần, từ bất kỳ tần số nào của máy.
 registerProcessor("mic", class extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.buf = new Int16Array(1600);
+    this.buf = new Int16Array(640);
     this.n = this.sum = this.count = this.phase = 0;
     this.step = 16000 / sampleRate;
   }
