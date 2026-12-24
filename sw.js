@@ -5,6 +5,7 @@ self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((all) =>
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  if (e.request.mode === "navigate" && u.pathname.endsWith("/privacy.html")) return;
   const key = e.request.mode === "navigate" ? new URL("./", self.registration.scope).href : e.request;
   e.respondWith(caches.open(CACHE).then((c) => c.match(key)).then((hit) => hit ?? fetch(e.request)));
 });
